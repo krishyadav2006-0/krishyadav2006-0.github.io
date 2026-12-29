@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Sora"; font-weight: 100 800; font-display: swap; src: url("/fonts/sora-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+  --bg: #07080c; --raise: #0d0f16; --glass: rgb(255 255 255 / .045); --glass-2: rgb(255 255 255 / .08); --line: rgb(255 255 255 / .1);
+  --text: #f0f3fa; --muted: #9ea7ba; --blue: #4d86ff; --violet: #9a75ff; --cyan: #67e4f2; --glow: rgb(77 134 255 / .35);
+  color-scheme: dark;
+}
+:root[data-mode="light"] {
+  --bg: #f4f6fb; --raise: #fff; --glass: rgb(255 255 255 / .72); --glass-2: rgb(20 40 90 / .07); --line: rgb(20 35 80 / .14);
+  --text: #0c1020; --muted: #525c72; --blue: #1f5be8; --violet: #6b3ff0; --cyan: #0b7f93; --glow: rgb(31 91 232 / .22);
+  color-scheme: light;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-raise: var(--raise); --color-glass: var(--glass); --color-glass-2: var(--glass-2); --color-line: var(--line);
+  --color-text: var(--text); --color-muted: var(--muted); --color-blue: var(--blue); --color-violet: var(--violet); --color-cyan: var(--cyan);
+  --font-sans: "Geist", "Segoe UI", system-ui, sans-serif; --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 90px; }
+  html.lenis { height: auto; }
+  .lenis.lenis-stopped { overflow: clip; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 17px; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -.035em; }
+  ::selection { background: var(--blue); color: #fff; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+  button, [role="tab"] { cursor: pointer; }
+}
+
+@utility wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
+@utility glass {
+  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .07);
+}
+@utility gradient-text { background: linear-gradient(100deg, var(--cyan), var(--blue) 40%, var(--violet) 85%); background-clip: text; -webkit-background-clip: text; color: transparent; }
+
+/* A light that follows the pointer across a card */
+.lit { position: relative; }
+.lit::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 70%); }
+.lit:hover::before { opacity: 1; }
+
+.todo { border: 1.5px dashed color-mix(in srgb, var(--violet) 65%, transparent); background: color-mix(in srgb, var(--violet) 9%, transparent); color: var(--muted); }
+
+/* Custom cursor: only where there is a mouse */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor :is(input, textarea) { cursor: text !important; }
+
+/* Project drawings */
+.art { width: 100%; height: 100%; fill: none; stroke: #dfe7ff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.art .f { fill: #121726; } .art .b { stroke: #6f9dff; } .art .v { stroke: #ab8bff; } .art .y { stroke: #7deaf5; } .art .on { fill: #7deaf5; stroke: none; } .art .t { stroke-width: 1.5; opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .art .wave { animation: art-wave 2.4s ease-out infinite; }
+  .art .w2 { animation-delay: .5s; } .art .w3 { animation-delay: 1s; }
+  .art .lid { transform-box: fill-box; transform-origin: 100% 100%; animation: art-lid 4.8s ease-in-out infinite; }
+  .art .bits { stroke-dasharray: 3 15; animation: art-bits 1s linear infinite; }
+  .art .drop { animation: art-drop 1.5s ease-in infinite; }
+  .art .d2 { animation-delay: .45s; } .art .d3 { animation-delay: .9s; } .art .d4 { animation-delay: 1.2s; }
+  .art .led { animation: art-led 1.6s steps(2, jump-none) infinite; } .art .l2 { animation-delay: .6s; }
+  .caret { animation: art-led 1s steps(2, jump-none) infinite; }
+}
+@keyframes art-wave { from { opacity: 0; } 30% { opacity: 1; } to { opacity: 0; } }
+@keyframes art-lid { 0%, 25%, 90%, 100% { transform: none; } 40%, 72% { transform: rotate(38deg); } }
+@keyframes art-bits { to { stroke-dashoffset: -18; } }
+@keyframes art-drop { from { transform: translateY(-14px); opacity: 0; } 25% { opacity: 1; } 80% { opacity: 1; } to { transform: translateY(58px); opacity: 0; } }
+@keyframes art-led { from { opacity: 1; } to { opacity: .2; } }
