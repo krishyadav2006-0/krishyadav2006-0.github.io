@@ -15,6 +15,7 @@ export const person = {
   hello: "Hey, I'm Krish.",
   headline: 'Building Digital Experiences That Inspire.',
   intro: 'I like building things people actually use. My app Kal Se Aa Jao helps daily-wage workers find work, in 22 Indian languages. I\'m in the final year of my B.Tech in electronics.',
+  summary: 'Final-year electronics student who builds web apps. Made and launched Kal Se Aa Jao, a hiring app for daily-wage workers that runs in 22 Indian languages, and PostVoice, which writes LinkedIn posts in the user\'s own style. Quality experience at Ahresty India, Maruti Suzuki and Caparo Maruti.', // printed on the resume
   roles: ['Electronics & Communication Engineering Student', 'Aspiring Full Stack Developer', 'Technology Enthusiast'],
   email: 'krishyadav48149@gmail.com',
   github: 'https://github.com/krishyadav2006-0',
@@ -85,7 +86,7 @@ export const skills: { group: string; line: string; items: { name: string; icon:
   { group: 'Data', line: 'Making sense of numbers.', items: [
     { name: 'NumPy', icon: 'table', use: 'Arrays and maths' },
     { name: 'Pandas', icon: 'table', use: 'Tables and cleaning' },
-    { name: 'Machine learning', icon: 'brain', use: 'The basics' },
+    { name: 'Machine learning basics', icon: 'brain', use: 'Studied at Samsung Innovation Campus' },
   ] },
   { group: 'Languages', line: 'The human kind.', items: [
     { name: 'Hindi', icon: 'speech', use: 'Native' },
@@ -99,6 +100,7 @@ export const categories: ('All' | Category)[] = ['All', 'Web Development', 'Elec
 export type Art = 'dustbin' | 'lifi' | 'rain' | 'server' | 'defects' | 'finger' | 'windows' | 'link';
 export type Project = {
   id: string; name: string; categories: Category[]; line: string; story: string;
+  resume: string; // the one or two sentences printed on the resume
   image?: { src: string; alt: string }; art?: Art; phones?: { src: string; alt: string }[];
   tech: string[]; features: (string | Todo)[]; code: string | Todo | null; demo: string | Todo | null;
 };
@@ -107,6 +109,7 @@ export const projects: Project[] = [
   {
     id: 'kal-se-aa-jao', name: 'Kal Se Aa Jao', categories: ['Web Development'],
     line: "A hiring app for daily-wage work, made for people who don't read much.",
+    resume: 'Hiring app that connects daily-wage workers with companies and homes, with no contractor in between. Work is chosen by picture and each step can be read aloud, in 22 Indian languages and English. Forms are saved on the phone if the network drops, and phone numbers stay hidden until a company is approved.',
     story: 'Kal Se Aa Jao ("come from tomorrow") helps daily-wage workers find work without a contractor in between. Workers list themselves for free, without a login. Companies and homes search for them and call directly.',
     image: { src: './img/kal-se-aa-jao.webp', alt: 'Kal Se Aa Jao home screen in Hindi, with two large picture buttons' },
     phones: [{ src: './img/kal-phone.webp', alt: 'Phone screen with two picture buttons: I want work, and I want work done' }, { src: './img/kal-form.webp', alt: 'First step of the worker form, with buttons to hear or speak the answers' }],
@@ -117,6 +120,7 @@ export const projects: Project[] = [
   {
     id: 'postvoice', name: 'PostVoice', categories: ['Web Development'],
     line: 'A LinkedIn post generator that writes in your own style.',
+    resume: 'Writes LinkedIn posts from a rough idea, matching the length, rhythm and tone of a post you paste in. Has accounts, one free post to try it and paid plans through Razorpay.',
     story: 'Type a rough idea, pick a tone, and PostVoice writes the post. Paste in one of your old posts and it follows the same length, rhythm and tone. It never posts for you: you copy the text and publish it yourself.',
     image: { src: './img/postvoice.webp', alt: 'PostVoice home page with the title Write LinkedIn posts that sound like you' },
     phones: [{ src: './img/postvoice-phone.webp', alt: 'PostVoice on a phone, comparing a generic post with one it wrote' }],
@@ -127,6 +131,7 @@ export const projects: Project[] = [
   {
     id: 'smart-dustbin', name: 'Automatic Smart Dustbin', categories: ['Electronics', 'IoT'],
     line: 'A bin that opens when you come close, so nobody touches the lid.',
+    resume: 'Lid opens on its own when a sensor sees someone nearby.',
     story: 'An Arduino project built around an ultrasonic sensor. The sensor measures how far away the nearest thing is. When someone comes close enough, the Arduino opens the lid on its own.',
     art: 'dustbin', tech: ['Arduino', 'Ultrasonic sensor'],
     features: ['Opens without being touched', 'Measures distance with sound', { todo: 'Add another feature, a photo or a video' }],
@@ -135,6 +140,7 @@ export const projects: Project[] = [
   {
     id: 'lifi', name: 'LiFi Data Transfer', categories: ['Electronics'],
     line: 'Sending data through light instead of radio.',
+    resume: 'Sends data to a receiver as flashes of light.',
     story: 'An Arduino-based system that sends data as light. A light source switches on and off to spell out the bits, and a receiver on the other side turns the flashes back into data. Try the idea yourself in the Creative side section below.',
     art: 'lifi', tech: ['Arduino', 'Light transmitter', 'Light receiver'],
     features: ['Carries data on visible light', 'Needs a clear line of sight, so the signal stays in the room', { todo: 'Add the speed or distance you reached' }],
@@ -143,6 +149,7 @@ export const projects: Project[] = [
   {
     id: 'rain-detection', name: 'Rain Detection System', categories: ['Electronics', 'IoT'],
     line: 'A circuit that senses when it starts to rain.',
+    resume: 'Sensor circuit that detects rain when drops land on its plate.',
     story: 'A sensor circuit that detects rain. When drops land on the sensor plate its reading changes, and the system reacts.',
     art: 'rain', tech: ['Rain sensor', 'Circuit design'],
     features: ['Detects rain on its own', { todo: 'Add what it does when it rains, such as a buzzer' }],
@@ -151,6 +158,7 @@ export const projects: Project[] = [
   {
     id: 'posting-server', name: 'Social Posting Server', categories: ['Web Development'],
     line: 'One small server that posts to my channels for me.',
+    resume: 'Small server that posts to my YouTube and LinkedIn accounts for me.',
     story: 'A small server on Cloudflare, connected to my own YouTube and LinkedIn accounts, that posts to them for me.',
     art: 'server', tech: ['Cloudflare Workers', 'APIs'],
     features: ['Connected to YouTube and LinkedIn', 'Runs without a computer of mine switched on'],
@@ -159,12 +167,14 @@ export const projects: Project[] = [
   {
     id: 'attendance', name: 'Biometric Attendance', categories: ['Electronics', 'IoT'],
     line: 'Attendance by fingerprint.',
+    resume: 'Marks attendance with a fingerprint instead of a register.',
     story: 'A fingerprint attendance system built on an Arduino.',
     art: 'finger', tech: ['Arduino', 'Embedded C'], features: ['Marks attendance with a fingerprint instead of a register'], code: null, demo: null,
   },
   {
     id: 'fir-windows', name: 'FIR Window Analysis', categories: ['Electronics'],
     line: 'Four filter windows, compared.',
+    resume: 'Compares Hamming, Hanning, Blackman and Kaiser windows for filter design.',
     story: 'A signal processing project comparing the Hamming, Hanning, Blackman and Kaiser windows for filter design.',
     art: 'windows', tech: ['MATLAB', 'Python'],
     features: ['How much each window leaks', 'How finely it separates frequencies', 'How far it pushes the side lobes down'], code: null, demo: null,
@@ -172,12 +182,14 @@ export const projects: Project[] = [
   {
     id: 'defect-tracker', name: 'Factory Defect Tracker', categories: ['Web Development'],
     line: 'Logs defects and shows the statistics.',
+    resume: 'Records defects found on factory parts and shows the statistics.',
     story: 'An app for recording defects found on factory parts and viewing the statistics, built around a REST API.',
     art: 'defects', tech: ['REST API'], features: ['Records each defect', 'Shows the statistics'], code: null, demo: null,
   },
   {
     id: 'url-shortener', name: 'URL Shortener and Mini Search', categories: ['Web Development'],
     line: 'Short links and keyword search.',
+    resume: 'Redirects short links to the full address and finds pages by keyword.',
     story: 'Two small tools: one redirects short links to the full address, the other finds pages by keyword.',
     art: 'link', tech: ['Python'], features: ['Redirects short links', 'Finds pages by keyword'], code: null, demo: null,
   },
