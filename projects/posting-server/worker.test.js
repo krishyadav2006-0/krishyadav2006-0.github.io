@@ -35,3 +35,15 @@ test('posting server: posts to LinkedIn, and reports a missing login', async t =
   assert.equal(failed.result.isError, true);
   assert.equal(sent.length, 1);
 });
+
+test('posting server: the simulation runs the worker and never reaches the internet', async t => {
+  const { pretendServer } = await import('./pretend.js');
+  const real = t.mock.method(globalThis, 'fetch', async () => { throw new Error('reached the internet'); });
+  const posts = [], server = pretendServer({ onPost: p => posts.push(p) });
+  assert.equal((await server.call('linkedin_post', { text: 'Hi (all) \\o/' })).failed, false);
+  assert.match((await server.call('youtube_upload', { video_url: 'https://video.example/demo.mp4', title: 'T' })).text, /private/);
+  assert.match((await server.call('linkedin_post', { text: 'Hi' }, { expired: true })).text, /run out/);
+  assert.equal((await server.call('linkedin_post', { text: 'Hi', image_url: 'https://example.com/a.png' })).failed, true);
+  assert.deepEqual(posts.map(p => p.text), ['Hi (all) \\o/', '']);
+  assert.equal(real.mock.callCount(), 0);
+});

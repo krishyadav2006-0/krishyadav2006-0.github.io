@@ -11,6 +11,6 @@ The code of the projects on [my portfolio](https://krishyadav2006-0.github.io/#p
 | [FIR Window Analysis](./fir-windows) | Python, MATLAB | [Live charts](https://krishyadav2006-0.github.io/projects/fir-windows/) |
 | [Factory Defect Tracker](./defect-tracker) | Node.js, SQLite | [Live demo](https://krishyadav2006-0.github.io/projects/defect-tracker/) |
 | [URL Shortener and Mini Search](./url-shortener) | Python, SQLite | [Live demo](https://krishyadav2006-0.github.io/projects/url-shortener/) |
-| [Social Posting Server](./posting-server) | Cloudflare Workers | |
+| [Social Posting Server](./posting-server) | Cloudflare Workers | [Simulation](https://krishyadav2006-0.github.io/projects/posting-server/) |
 
 `shared` holds what the pages have in common, and the pretend Arduino board that runs the sketches in the browser.

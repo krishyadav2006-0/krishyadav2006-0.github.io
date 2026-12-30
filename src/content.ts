@@ -169,7 +169,7 @@ export const projects: Project[] = [
     story: 'A small server on Cloudflare, connected to my own YouTube and LinkedIn accounts, that posts to them for me.',
     art: 'server', tech: ['Cloudflare Workers', 'APIs'],
     features: ['Connected to YouTube and LinkedIn', 'Runs without a computer of mine switched on'],
-    code: folder('posting-server'), demo: null,
+    code: folder('posting-server'), demo: page('posting-server'), demoLabel: 'Simulation',
   },
   {
     id: 'attendance', name: 'Biometric Attendance', categories: ['Electronics', 'IoT'],

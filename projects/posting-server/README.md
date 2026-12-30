@@ -2,6 +2,8 @@
 
 A small server on Cloudflare Workers that posts to my own LinkedIn and YouTube accounts, and can post to Instagram too. It is an MCP server, so an AI assistant can use it: I approve the text or video, and the assistant calls the tool.
 
+**[Try the simulation](https://krishyadav2006-0.github.io/projects/posting-server/)**. It runs `worker.js` in the browser with a pretend LinkedIn and YouTube, and posts nothing.
+
 | Tool | What it does |
 | --- | --- |
 | `connection_status` | Shows which accounts are connected and when a login runs out |

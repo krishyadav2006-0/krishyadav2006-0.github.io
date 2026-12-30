@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Social Posting Server, a project by Krish</title>
+<meta name="description" content="A small server that posts to LinkedIn and YouTube. Try its code in a simulation that posts nothing.">
+<link rel="canonical" href="https://krishyadav2006-0.github.io/projects/posting-server/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/page.css">
+</head>
+<body>
+<header><a href="https://krishyadav2006-0.github.io/#projects">Krish, all projects</a><a href="https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/posting-server">Code on GitHub</a></header>
+<main>
+<h1>Social Posting Server</h1>
+<p class="lead">I approve a post, and one small server puts it on LinkedIn or YouTube. Write one and watch what the server does. Nothing here is really posted.</p>
+<style>#feed article { border-top: 1px solid var(--line); padding: 14px 0; overflow-wrap: anywhere; } #feed p { white-space: pre-wrap; } #feed h3 + p { margin-top: 4px; } #steps { list-style: none; padding: 0; } #steps li { border-top: 1px solid var(--line); padding: 10px 0; margin: 0; overflow-wrap: anywhere; } #steps li:first-child { border: 0; } textarea { min-height: 120px; } [hidden] { display: none !important; }</style>
+<div class="split">
+<form class="card" id="form" novalidate>
+<div class="row" role="group" aria-label="Where to post"><button type="button" data-to="linkedin" aria-pressed="true">LinkedIn</button><button type="button" data-to="youtube" aria-pressed="false">YouTube</button></div>
+<div class="field" data-for="youtube" hidden style="margin-top:18px"><label for="title">Video title</label><input id="title" maxlength="100" value="My smart dustbin at work" autocomplete="off"></div>
+<div class="field" style="margin-top:18px"><label for="text" id="text-label">Post</label><textarea id="text" maxlength="3000">My portfolio now has a page for every project (with code).</textarea></div>
+<div class="field"><label for="who">Who can see it</label><select id="who"></select></div>
+<div class="field"><label><input type="checkbox" id="expired">Pretend my login has run out</label></div>
+<div class="field"><button class="main" id="send">Approve and post</button></div>
+<p id="answer" role="status" style="margin-top:14px;overflow-wrap:anywhere"></p>
+</form>
+<div class="card"><h2 class="label" style="margin:0;font-size:17px">What the server does</h2><ol id="steps" aria-label="What the server does"><li class="muted">Post something to see each step.</li></ol></div>
+</div>
+<p class="note">This is a simulation. The server's own code is running on this page. LinkedIn, YouTube, the logins and the video are pretend, and what you write does not leave your browser.</p>
+<h2>The pretend feed</h2>
+<div id="feed"><p class="muted">Nothing posted yet.</p></div>
+<h2>How it works</h2>
+<ol>
+<li>It is an MCP server, so an AI assistant can use its tools. The assistant shows me the post, and calls the tool once I approve.</li>
+<li>The server looks up my login in Cloudflare's storage and checks that it still works.</li>
+<li>It calls LinkedIn or YouTube and hands back the link. A video is passed straight through, so a large one does not have to fit in memory.</li>
+<li>Its real address contains a secret key. Without it, the server answers "Not found".</li>
+</ol>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>
