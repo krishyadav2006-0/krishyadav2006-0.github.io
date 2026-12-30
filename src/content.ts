@@ -113,7 +113,7 @@ export const projects: Project[] = [
   {
     id: 'kal-se-aa-jao', name: 'Kal Se Aa Jao', categories: ['Web Development'],
     line: "A hiring app for daily-wage work, made for people who don't read much.",
-    resume: 'Hiring app that connects daily-wage workers with companies and homes, with no contractor in between. Work is chosen by picture and each step can be read aloud, in 22 Indian languages and English. Forms are saved on the phone if the network drops, and phone numbers stay hidden until a company is approved.',
+    resume: 'Helps daily-wage workers find work without a contractor, using pictures and voice in 22 Indian languages.',
     story: 'Kal Se Aa Jao ("come from tomorrow") helps daily-wage workers find work without a contractor in between. Workers list themselves for free, without a login. Companies and homes search for them and call directly.',
     image: { src: './img/kal-se-aa-jao.webp', alt: 'Kal Se Aa Jao home screen in Hindi, with two large picture buttons' },
     phones: [{ src: './img/kal-phone.webp', alt: 'Phone screen with two picture buttons: I want work, and I want work done' }, { src: './img/kal-form.webp', alt: 'First step of the worker form, with buttons to hear or speak the answers' }],
@@ -124,7 +124,7 @@ export const projects: Project[] = [
   {
     id: 'postvoice', name: 'PostVoice', categories: ['Web Development'],
     line: 'A LinkedIn post generator that writes in your own style.',
-    resume: 'Writes LinkedIn posts from a rough idea, matching the length, rhythm and tone of a post you paste in. Has accounts, one free post to try it and paid plans through Razorpay.',
+    resume: 'Turns a rough idea into a LinkedIn post that sounds like the user, with accounts and paid plans.',
     story: 'Type a rough idea, pick a tone, and PostVoice writes the post. Paste in one of your old posts and it follows the same length, rhythm and tone. It never posts for you: you copy the text and publish it yourself.',
     image: { src: './img/postvoice.webp', alt: 'PostVoice home page with the title Write LinkedIn posts that sound like you' },
     phones: [{ src: './img/postvoice-phone.webp', alt: 'PostVoice on a phone, comparing a generic post with one it wrote' }],
