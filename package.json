@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "resume": "node scripts/resume.mjs"
+    "resume": "node scripts/resume.mjs",
+    "test": "node --test projects/*/*.test.js",
+    "sketches": "projects/shared/build-sketches.sh",
+    "wiring": "node projects/shared/wiring.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.32",

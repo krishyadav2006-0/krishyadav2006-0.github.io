@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FIR Window Analysis, a project by Krish</title>
+<meta name="description" content="Hamming, Hann, Blackman and Kaiser windows compared for FIR filter design, with live charts.">
+<link rel="canonical" href="https://krishyadav2006-0.github.io/projects/fir-windows/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/page.css">
+</head>
+<body>
+<header><a href="https://krishyadav2006-0.github.io/#projects">Krish, all projects</a><a href="https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/fir-windows">Code on GitHub</a></header>
+<main>
+<h1>FIR Window Analysis</h1>
+<p class="lead">A filter of limited length always leaks a little. These four windows decide how much, and what it costs.</p>
+<style>.panels { display: grid; gap: 16px; margin-top: 18px; } .panels .card { padding: 16px; } .panels h3 { margin-bottom: 8px; } .controls { display: grid; gap: 18px 28px; } .controls .field { margin: 0; } @media (min-width: 720px) { .panels, .controls { grid-template-columns: 1fr 1fr; } }</style>
+<div class="card controls">
+<div class="field"><label for="view">Show</label><select id="view"><option value="window">The window alone</option><option value="filter">A low-pass filter made with it</option></select></div>
+<div class="field"><label for="length">Length: <output id="length-out" for="length"></output> taps</label><input id="length" type="range" min="11" max="151" step="2" value="51"></div>
+<div class="field"><label for="beta">Kaiser beta: <output id="beta-out" for="beta"></output></label><input id="beta" type="range" min="0" max="12" step="0.1" value="6"></div>
+<div class="field"><label for="cutoff">Filter cutoff: <output id="cutoff-out" for="cutoff"></output></label><input id="cutoff" type="range" min="0.1" max="0.8" step="0.05" value="0.4"></div>
+</div>
+<div class="panels" id="charts"></div>
+<p class="note">Level in dB against frequency, where 1 is half the sampling rate. Lower is quieter.</p>
+<h2>The numbers</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Window</th><th scope="col" class="num">Main lobe width</th><th scope="col" class="num">Highest side lobe</th><th scope="col" class="num">Filter stopband</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>How to read it</h2>
+<ul>
+<li><strong>Main lobe width</strong> is how finely the window separates two close frequencies. Narrow is better.</li>
+<li><strong>Highest side lobe</strong> is how much a strong signal leaks into other frequencies. Lower is better.</li>
+<li><strong>Filter stopband</strong> is how well a low-pass filter made with the window blocks what it should.</li>
+<li>No window wins at both. Hann is narrow but leaks more, Blackman blocks the most but is the widest, and Hamming sits between them.</li>
+<li>Kaiser has a dial. Raise beta and its side lobes sink while its main lobe widens.</li>
+</ul>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

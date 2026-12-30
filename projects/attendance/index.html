@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Biometric Attendance, a project by Krish</title>
+<meta name="description" content="A fingerprint attendance register on an Arduino. Try the real sketch in a simulation.">
+<link rel="canonical" href="https://krishyadav2006-0.github.io/projects/attendance/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/page.css">
+</head>
+<body>
+<header><a href="https://krishyadav2006-0.github.io/#projects">Krish, all projects</a><a href="https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/attendance">Code on GitHub</a></header>
+<main>
+<h1>Biometric Attendance</h1>
+<p class="lead">Attendance by fingerprint instead of a register. Save a finger first, then touch the sensor with it.</p>
+<div class="split">
+<div class="card">
+<p class="label">Touch the sensor with</p>
+<div class="row" id="fingers"><button type="button" data-finger="Asha">Asha's finger</button><button type="button" data-finger="Ravi">Ravi's finger</button><button type="button" data-finger="Visitor">A visitor's finger</button></div>
+<svg class="scene" viewBox="0 0 480 190" role="img" aria-label="A fingerprint sensor with a green and a red LED">
+<rect class="solid" x="170" y="20" width="140" height="150" rx="22"/><path id="print" class="soft" d="M210 122c6-14 5-24 5-33a25 25 0 0 1 50 0c0 16 0 28-6 42M226 136c6-16 5-30 5-44a9 9 0 0 1 18 0c0 18 0 32-7 48M200 102c-2-34 14-52 40-52s42 18 40 50"/>
+<circle class="lamp" id="green" cx="372" cy="70" r="13"/><text x="396" y="75">Green</text><circle class="lamp" id="red" cx="372" cy="118" r="13"/><text x="396" y="123">Red</text>
+</svg>
+<form id="enroll" class="field"><label for="number">Save a finger as number</label><div class="row"><input id="number" type="number" min="1" max="127" value="1" required><button class="main">Enroll</button></div></form>
+<div class="field row"><button type="button" id="export">Export as CSV</button><button type="button" id="next">Go to the next day</button></div>
+<p class="note">Clock: <output id="clock"></output></p>
+</div>
+<div class="card"><h3 class="label" id="log-name">Serial Monitor</h3><pre class="serial" id="log" tabindex="0" role="log" aria-labelledby="log-name" style="height:420px"></pre></div>
+</div>
+<p class="note">This is a simulation. The Arduino sketch itself, compiled for the browser, is running on this page. Only the fingerprint sensor and the clock are pretend.</p>
+<h2>How it works</h2>
+<ol>
+<li>To enroll, the sensor scans the same finger twice and stores a template inside itself. The Arduino only ever sees a number.</li>
+<li>On a touch, the sensor looks for a match and returns that number. The clock module adds the date and time.</li>
+<li>Each person is marked once a day. A second touch only says so.</li>
+<li>Entries are kept in the Arduino's own memory, so they survive a power cut. It holds 200, then asks to be exported and cleared.</li>
+</ol>
+<h2>Wiring</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Wiring diagram"><img class="wiring" src="./wiring.svg" width="760" height="846" alt="R307: VCC to 5V, TX to pin 2, RX to pin 3 through a 1 and 2 kilohm divider, GND to GND. DS3231: VCC to 5V, SDA to A4, SCL to A5, GND to GND. Green LED on pin 5, red LED on pin 6, both through 220 ohm. Buzzer on pin 8."></div>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

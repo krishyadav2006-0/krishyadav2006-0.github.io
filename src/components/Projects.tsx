@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight, Check, Lock } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, Lock } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { categories, isTodo, projects, visible, type Project } from '../content';
+import { sources, wirings } from '../sources';
 import { Art } from './Art';
 import { originOf, type Origin } from './Expand';
 import { buttonClass, Gap, GitHubIcon, Reveal, Section, Tilt } from './ui';
@@ -16,7 +17,7 @@ function Links({ project, small }: { project: Project; small?: boolean }) {
   const size = small ? 'min-h-11! px-4! text-[15px]!' : '';
   return (
     <div className="relative z-10 flex flex-wrap items-center gap-2.5">
-      {typeof project.demo === 'string' && <a href={project.demo} target="_blank" rel="noopener" className={`${buttonClass(small ? 'glass' : 'primary')} ${size}`}>Live demo<ArrowUpRight size={17} aria-hidden /><span className="sr-only"> of {project.name}</span></a>}
+      {typeof project.demo === 'string' && <a href={project.demo} target="_blank" rel="noopener" className={`${buttonClass(small ? 'glass' : 'primary')} ${size}`}>{project.demoLabel ?? 'Live demo'}<ArrowUpRight size={17} aria-hidden /><span className="sr-only"> of {project.name}</span></a>}
       {typeof project.code === 'string' && <a href={project.code} target="_blank" rel="noopener" className={`${buttonClass()} ${size}`}><GitHubIcon size={17} />GitHub<span className="sr-only"> code of {project.name}</span></a>}
       {isTodo(project.demo) && <Gap>{project.demo.todo}</Gap>}
       {isTodo(project.code) && <Gap>{project.code.todo}</Gap>}
@@ -76,6 +77,21 @@ export function Projects({ onOpen }: { onOpen: (id: string, origin: Origin) => v
   );
 }
 
+function Source({ file, code }: { file: string; code: string }) {
+  const [copied, setCopied] = useState('');
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(code); setCopied('Copied'); } catch { setCopied('Copying is blocked'); }
+    setTimeout(() => setCopied(''), 2000);
+  };
+  return (
+    <div className="glass overflow-hidden rounded-[20px]">
+      <div className="flex items-center justify-between gap-4 border-b border-line py-2 pr-2 pl-5"><span className="min-w-0 truncate text-[15px] text-muted">{file}</span>
+        <button onClick={copy} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-medium hover:bg-glass-2"><Copy size={16} aria-hidden /><span role="status">{copied || 'Copy'}</span></button></div>
+      <pre tabIndex={0} aria-label={`Code of ${file}`} data-lenis-prevent className="max-h-[460px] overflow-auto p-5 font-mono text-[13.5px] leading-relaxed"><code>{code}</code></pre>
+    </div>
+  );
+}
+
 export function ProjectPage({ project, onNext }: { project: Project; onNext: (id: string) => void }) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
@@ -100,6 +116,18 @@ export function ProjectPage({ project, onNext }: { project: Project; onNext: (id
           </ul>
         </div>
       </div>
+      {project.wiring && (
+        <section className="mt-14">
+          <h3 className="mb-4 text-xl font-semibold">Wiring diagram</h3>
+          <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Wiring diagram"><img src={wirings[project.id]} {...project.wiring} className="h-auto w-full max-w-[760px] min-w-[540px] rounded-[20px] border border-line" /></div>
+        </section>
+      )}
+      {sources[project.id] && (
+        <section className="mt-14">
+          <h3 className="mb-4 text-xl font-semibold">Arduino code</h3>
+          <div className="grid gap-4">{sources[project.id].map(s => <Source key={s.file} {...s} />)}</div>
+        </section>
+      )}
       {project.phones && <div className="mt-14 flex flex-wrap justify-center gap-5 sm:gap-8">{project.phones.map(s => <img key={s.src} {...s} width={520} height={1067} className="h-auto w-[min(260px,42vw)] rounded-[26px] border border-line" />)}</div>}
       <button onClick={() => onNext(next.id)} className="lit glass mt-16 flex w-full items-center justify-between gap-6 rounded-[26px] p-6 text-left sm:p-8">
         <span><span className="block text-[15px] text-muted">Next project</span><span className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{next.name}</span></span><ArrowRight size={28} className="shrink-0 text-blue" aria-hidden />

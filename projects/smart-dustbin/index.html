@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Automatic Smart Dustbin, a project by Krish</title>
+<meta name="description" content="An Arduino dustbin that opens its lid when someone comes close. Try the real sketch in a simulation.">
+<link rel="canonical" href="https://krishyadav2006-0.github.io/projects/smart-dustbin/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/page.css">
+</head>
+<body>
+<header><a href="https://krishyadav2006-0.github.io/#projects">Krish, all projects</a><a href="https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/smart-dustbin">Code on GitHub</a></header>
+<main>
+<h1>Automatic Smart Dustbin</h1>
+<p class="lead">A bin that opens when you come close, so nobody touches the lid. Move the slider to walk up to it.</p>
+<div class="split">
+<div class="card">
+<svg class="scene" viewBox="0 0 480 270" role="img" aria-label="A dustbin with a lid, and a person walking towards it">
+<path class="soft" d="M20 240h440"/>
+<path class="solid" d="M60 120h96l-10 120H70z"/><path class="soft" d="M88 142l4 78M108 142v78M128 142l-4 78"/>
+<g id="lid"><path class="solid" d="M50 120c0-10 6-16 16-16h84c10 0 16 6 16 16z"/><path d="M98 104v-8h20v8"/></g>
+<rect class="solid" x="152" y="150" width="20" height="30" rx="5"/><circle class="lamp" id="led" cx="108" cy="190" r="6"/>
+<path class="signal" id="beam" d="M178 165H300" stroke-dasharray="3 10"/>
+<g id="person"><circle class="solid" cx="0" cy="98" r="17"/><path d="M0 115v68M0 183l-17 57M0 183l17 57M0 136l-28 24M0 136l22 30"/></g>
+</svg>
+<div class="field"><label for="cm">Distance: <output id="cm-out" for="cm"></output></label><input id="cm" type="range" min="5" max="150" value="110"></div>
+</div>
+<div class="card"><h3 class="label" id="log-name">Serial Monitor</h3><pre class="serial" id="log" tabindex="0" role="log" aria-labelledby="log-name"></pre></div>
+</div>
+<p class="note">This is a simulation. The Arduino sketch itself, compiled for the browser, is running on this page. Only the distance sensor and the servo are pretend.</p>
+<h2>How it works</h2>
+<ol>
+<li>About 16 times a second the sensor sends a click of ultrasound and times its echo. Sound takes about 58 microseconds for each centimetre there and back.</li>
+<li>Two readings in a row under 30 cm open the lid. One false echo does not.</li>
+<li>Once open, you have to move past 40 cm before it counts as leaving, so the lid does not flap at the edge.</li>
+<li>The lid closes three seconds after you were last seen.</li>
+</ol>
+<h2>Wiring</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Wiring diagram"><img class="wiring" src="./wiring.svg" width="760" height="422" alt="HC-SR04: VCC to 5V, TRIG to pin 9, ECHO to pin 10, GND to GND. Servo: red to 5V, orange to pin 6, brown to GND."></div>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

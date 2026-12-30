@@ -1,0 +1,5 @@
+window,main_lobe_width,highest_side_lobe_db,stopband_db
+Hamming,0.1641,-42.3129,-53.6854
+Hann,0.1599,-31.4675,-44.0009
+Blackman,0.2400,-58.1124,-75.3073
+Kaiser,0.1731,-43.9997,-62.7284

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LiFi Data Transfer, a project by Krish</title>
+<meta name="description" content="Two Arduinos that send text as flashes of light. Try the real sketches in a simulation.">
+<link rel="canonical" href="https://krishyadav2006-0.github.io/projects/lifi/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/page.css">
+</head>
+<body>
+<header><a href="https://krishyadav2006-0.github.io/#projects">Krish, all projects</a><a href="https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/lifi">Code on GitHub</a></header>
+<main>
+<h1>LiFi Data Transfer</h1>
+<p class="lead">Sending text through light instead of radio. Type something, send it, then try to get in the way.</p>
+<div class="split">
+<div class="card">
+<form id="form"><label for="text">Message</label><div class="row"><input id="text" maxlength="32" value="Hello" autocomplete="off"><button class="main">Send</button></div></form>
+<svg class="scene" viewBox="0 0 480 150" role="img" aria-label="An LED on the left shining at a light sensor on the right">
+<circle id="glow" cx="84" cy="75" r="56" fill="var(--signal)" stroke="none" opacity="0"/>
+<rect class="solid" x="14" y="46" width="52" height="58" rx="9"/><path class="lamp" id="led" d="M66 58h14a17 17 0 0 1 0 34H66z"/><text x="16" y="126">Sender</text>
+<path class="signal" id="beam" d="M108 75H376" stroke-dasharray="3 10" opacity="0"/>
+<path class="solid" d="M396 58h18v34h-18a17 17 0 0 1 0-34z"/><rect class="solid" x="414" y="46" width="52" height="58" rx="9"/><text x="410" y="126">Receiver</text>
+<rect class="solid" id="hand" x="226" y="22" width="26" height="106" rx="8" visibility="hidden"/>
+</svg>
+<div class="field"><label for="room">Room light</label><input id="room" type="range" min="0" max="600" value="120"></div>
+<div class="field"><label for="gap">Distance between them</label><input id="gap" type="range" min="1" max="10" step="0.1" value="3"></div>
+<div class="field"><button id="block" type="button" aria-pressed="false">Block the beam</button></div>
+</div>
+<div class="card">
+<h3 class="label" id="log-name">What the receiver prints</h3><pre class="serial" id="log" tabindex="0" role="log" aria-labelledby="log-name" style="height:170px"></pre>
+<p class="label" style="margin-top:18px">Brightness at the receiver, last 2 seconds</p>
+<div class="plot"><svg viewBox="0 0 400 150" role="img" aria-label="Brightness seen by the receiver over the last two seconds"><path class="grid" d="M0 149H400M0 75H400M0 1H400"/><path id="trace" fill="none" stroke="var(--s1)" stroke-width="2"/></svg></div>
+</div>
+</div>
+<p class="note">This is a simulation. The Arduino sketch itself, compiled for the browser, is running on this page. Only the LED and the light sensor are pretend.</p>
+<h2>How it works</h2>
+<ol>
+<li>Each letter becomes eight bits. The LED is lit for a 1 and dark for a 0, for 20 milliseconds each, which makes 50 bits a second.</li>
+<li>A lit start bit wakes the receiver, which then looks at the middle of each following bit.</li>
+<li>The receiver keeps learning how bright the room is, and counts only what is clearly brighter as light from the LED.</li>
+<li>A checksum goes along with every message. If a flash was missed, the receiver says so instead of showing wrong text.</li>
+</ol>
+<h2>Wiring</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Wiring diagram"><img class="wiring" src="./wiring.svg" width="760" height="402" alt="Sender: LED long leg through 220 ohm to pin 8, short leg to GND. Receiver: phototransistor collector to 5V, emitter to A0 and through 10 kilohm to GND."></div>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

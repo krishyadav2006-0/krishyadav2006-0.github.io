@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Factory Defect Tracker, a project by Krish</title>
+<meta name="description" content="Records defects on factory parts and shows which causes matter most.">
+<link rel="canonical" href="https://krishyadav2006-0.github.io/projects/defect-tracker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/page.css">
+<meta name="store" content="browser">
+</head>
+<body>
+<header><a href="https://krishyadav2006-0.github.io/#projects">Krish, all projects</a><a href="https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/defect-tracker">Code on GitHub</a></header>
+<main>
+<h1>Factory Defect Tracker</h1>
+<p class="lead">Record what went wrong on which part, and see which few causes make most of the trouble.</p>
+<style>.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; } .tiles .card { padding: 16px 18px; } .tiles strong { display: block; font: 600 30px/1.2 "Sora", sans-serif; } .bar { display: grid; grid-template-columns: 6.2em 1fr 5.6em; gap: 12px; align-items: center; padding: 5px 0; } .track { height: 14px; } .fill { display: block; height: 100%; min-width: 3px; background: var(--s1); border-radius: 0 4px 4px 0; } td button { min-height: 40px; padding: 0 12px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .two + .two, .two + .field, .field + .two { margin-top: 18px; } .two .field { margin: 0; } .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-top: 52px; } .head h2 { margin: 0; } .head select { width: auto; }</style>
+<div class="tiles"><div class="card"><strong id="total">0</strong>defective parts</div><div class="card"><strong id="critical">0</strong>of them critical</div><div class="card"><strong id="records">0</strong>records</div></div>
+<div class="split">
+<div class="card"><h3 class="label">By type, with the running share</h3><div id="pareto"></div><h3 class="label" style="margin-top:22px">By part</h3><div id="parts"></div></div>
+<form class="card" id="form" novalidate>
+<h3 class="label">Record a defect</h3>
+<div class="field"><label for="part">Part</label><input id="part" name="part" list="names" maxlength="60" autocomplete="off"><datalist id="names"></datalist></div>
+<div class="two"><div class="field"><label for="type">Type</label><select id="type" name="type"></select></div><div class="field"><label for="severity">Severity</label><select id="severity" name="severity"></select></div></div>
+<div class="two"><div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" value="1"></div><div class="field"><label for="date">Date</label><input id="date" name="date" type="date"></div></div>
+<div class="field"><label for="note">Note, if any</label><input id="note" name="note" maxlength="300" autocomplete="off"></div>
+<p class="error" id="error" role="alert"></p><button class="main">Save</button>
+</form>
+</div>
+<p class="note" id="where">The first records are made up. What you add stays in this browser. The full version keeps it in a database behind a REST API.</p>
+<div class="head"><h2>Records</h2><label>Type <select id="filter" aria-label="Show one type"><option value="">All</option></select></label></div>
+<div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Part</th><th scope="col">Type</th><th scope="col">Severity</th><th scope="col" class="num">Quantity</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted" id="empty" hidden>No records here yet.</p>
+<h2>The REST API</h2>
+<div class="scroll"><table><tbody>
+<tr><th scope="row"><code>GET /api/defects</code></th><td>All records. Add <code>?type=</code>, <code>?part=</code> or <code>?severity=</code> to filter.</td></tr>
+<tr><th scope="row"><code>POST /api/defects</code></th><td>Saves a record, or says what is wrong with it.</td></tr>
+<tr><th scope="row"><code>DELETE /api/defects/:id</code></th><td>Removes a record.</td></tr>
+<tr><th scope="row"><code>GET /api/stats</code></th><td>Totals, and the causes from the biggest down.</td></tr>
+</tbody></table></div>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

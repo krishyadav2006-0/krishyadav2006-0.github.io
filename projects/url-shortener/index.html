@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>URL Shortener and Mini Search, a project by Krish</title>
+<meta name="description" content="A URL shortener with visit counts and a small search engine, in Python.">
+<link rel="canonical" href="https://krishyadav2006-0.github.io/projects/url-shortener/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/page.css">
+<meta name="store" content="browser">
+</head>
+<body>
+<header><a href="https://krishyadav2006-0.github.io/#projects">Krish, all projects</a><a href="https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/url-shortener">Code on GitHub</a></header>
+<main>
+<h1>URL Shortener and Mini Search</h1>
+<p class="lead">Two small tools: one makes a long address short, the other finds pages by what they say.</p>
+<style>.long { overflow-wrap: anywhere; font-size: 15px; } mark { background: color-mix(in srgb, var(--signal) 26%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; } #results { list-style: none; padding: 0; } #results li { padding: 14px 0; border-bottom: 1px solid var(--line); } #results a { font-weight: 500; font-size: 18px; } textarea { min-height: 110px; } summary { cursor: pointer; min-height: 44px; padding-top: 10px; } td button { min-height: 40px; padding: 0 12px; }</style>
+<div class="card">
+<h2 style="margin-top:0">Short links</h2>
+<form id="shorten" novalidate><div class="field"><label for="url">Long address</label><input id="url" name="url" inputmode="url" autocomplete="off" placeholder="https://"></div>
+<div class="field"><label for="alias">Your own ending, if you want one</label><div class="row"><input id="alias" name="alias" autocomplete="off" maxlength="30"><button class="main">Shorten</button></div></div>
+<p class="error" id="shorten-error" role="alert"></p></form>
+<div class="scroll" id="links-table" hidden><table><thead><tr><th scope="col">Short link</th><th scope="col" class="num">Visits</th><th></th></tr></thead><tbody id="links"></tbody></table></div>
+</div>
+<div class="card" style="margin-top:18px">
+<h2 style="margin-top:0">Mini search</h2>
+<label for="query">Find pages about</label><input id="query" type="search" value="light sensor" autocomplete="off">
+<p class="muted" id="count" role="status" style="margin-top:10px"></p><ul id="results"></ul>
+<details style="margin-top:12px"><summary>Add a page to the search</summary>
+<form id="add" novalidate><div class="field"><label for="page-title">Title</label><input id="page-title" name="title" maxlength="200" autocomplete="off"></div><div class="field"><label for="page-url">Address</label><input id="page-url" name="url" inputmode="url" autocomplete="off"></div><div class="field"><label for="page-text">Text</label><textarea id="page-text" name="text" maxlength="20000"></textarea></div><p class="error" id="add-error" role="alert"></p><button>Add page</button></form></details>
+</div>
+<p class="note" id="where">Here, links and pages stay in this browser, so a short link works only for you. The Python version keeps them in a database and works for everyone who can reach it.</p>
+<h2>How it works</h2>
+<ul>
+<li>A short link gets six random letters and digits, so nobody can guess the next one by counting.</li>
+<li>Only web addresses are accepted. A link that would run a script is refused.</li>
+<li>Search splits text into words in any script, Hindi included, and scores each page with BM25: rare words count more, titles count three times, and long pages get no head start.</li>
+</ul>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

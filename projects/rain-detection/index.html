@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Rain Detection System, a project by Krish</title>
+<meta name="description" content="An Arduino rain alarm. Try the real sketch in a simulation.">
+<link rel="canonical" href="https://krishyadav2006-0.github.io/projects/rain-detection/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/page.css">
+</head>
+<body>
+<header><a href="https://krishyadav2006-0.github.io/#projects">Krish, all projects</a><a href="https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/rain-detection">Code on GitHub</a></header>
+<main>
+<h1>Rain Detection System</h1>
+<p class="lead">A plate that feels the first drops, then beeps and lights up. Make it rain.</p>
+<div class="split">
+<div class="card">
+<svg class="scene" viewBox="0 0 480 270" role="img" aria-label="A rain cloud over a sensor plate, with an LED and a buzzer">
+<path class="solid" d="M170 92a27 27 0 0 1 5-53 40 40 0 0 1 75-5 30 30 0 0 1 25 58z"/>
+<g id="drops" class="signal"></g>
+<path class="solid" d="M120 206h200l22 26H98z"/><path class="soft" d="M150 206l-10 26M180 206l-6 26M210 206l-2 26M240 206l3 26M270 206l7 26M300 206l11 26"/>
+<circle class="lamp" id="led" cx="392" cy="150" r="13"/><text x="379" y="182">LED</text>
+<circle class="solid" cx="440" cy="150" r="13"/><circle cx="440" cy="150" r="2"/><path class="signal" id="sound" d="M432 126a18 18 0 0 1 16 0M426 116a30 30 0 0 1 28 0" visibility="hidden"/><text x="418" y="182">Buzzer</text>
+</svg>
+<div class="field"><label for="wet">Rain on the plate</label><input id="wet" type="range" min="0" max="100" value="0"></div>
+<p class="muted">Sensor reading: <output id="level"></output></p>
+</div>
+<div class="card"><h3 class="label" id="log-name">Serial Monitor</h3><pre class="serial" id="log" tabindex="0" role="log" aria-labelledby="log-name"></pre></div>
+</div>
+<p class="note">This is a simulation. The Arduino sketch itself, compiled for the browser, is running on this page. Only the rain plate, the LED and the buzzer are pretend.</p>
+<h2>How it works</h2>
+<ol>
+<li>Water joins the copper tracks on the plate, so the reading falls from about 1023 when dry towards 0 when soaked.</li>
+<li>Two readings in a row under 500 mean rain: three beeps, and the LED stays on.</li>
+<li>It counts as dry again only above 700. Between the two nothing changes, so it does not flicker in light drizzle.</li>
+<li>The plate gets power only for the moment of reading. Left powered in the wet, its copper corrodes.</li>
+</ol>
+<h2>Wiring</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Wiring diagram"><img class="wiring" src="./wiring.svg" width="760" height="484" alt="Rain module: VCC to pin 7, AO to A0, GND to GND. LED: long leg through 220 ohm to pin 8, short leg to GND. Buzzer: plus to pin 9, minus to GND."></div>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

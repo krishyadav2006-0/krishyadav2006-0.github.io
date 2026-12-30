@@ -103,7 +103,11 @@ export type Project = {
   resume: string; // the one or two sentences printed on the resume
   image?: { src: string; alt: string }; art?: Art; phones?: { src: string; alt: string }[];
   tech: string[]; features: (string | Todo)[]; code: string | Todo | null; demo: string | Todo | null;
+  demoLabel?: string; // what the demo button says, when it is not a live demo
+  wiring?: { width: number; height: number; alt: string }; // the picture is projects/<id>/wiring.svg
 };
+const folder = (id: string) => `https://github.com/krishyadav2006-0/krishyadav2006-0.github.io/tree/main/projects/${id}`;
+const page = (id: string) => `${person.site}projects/${id}/`;
 // `code` and `demo`: a link, a todo, or null when there is none to show.
 export const projects: Project[] = [
   {
@@ -133,9 +137,10 @@ export const projects: Project[] = [
     line: 'A bin that opens when you come close, so nobody touches the lid.',
     resume: 'Lid opens on its own when a sensor sees someone nearby.',
     story: 'An Arduino project built around an ultrasonic sensor. The sensor measures how far away the nearest thing is. When someone comes close enough, the Arduino opens the lid on its own.',
-    art: 'dustbin', tech: ['Arduino', 'Ultrasonic sensor'],
-    features: ['Opens without being touched', 'Measures distance with sound', { todo: 'Add another feature, a photo or a video' }],
-    code: { todo: 'Add the GitHub link' }, demo: { todo: 'Add a demo video' },
+    art: 'dustbin', tech: ['Arduino', 'Ultrasonic sensor', 'Servo motor'],
+    features: ['Opens without being touched', 'Measures distance with sound', 'Closes three seconds after you leave', 'Ignores a single false echo'],
+    code: folder('smart-dustbin'), demo: page('smart-dustbin'), demoLabel: 'Simulation',
+    wiring: { width: 760, height: 422, alt: 'HC-SR04: VCC to 5V, TRIG to pin 9, ECHO to pin 10, GND to GND. Servo: red to 5V, orange to pin 6, brown to GND.' },
   },
   {
     id: 'lifi', name: 'LiFi Data Transfer', categories: ['Electronics'],
@@ -143,17 +148,19 @@ export const projects: Project[] = [
     resume: 'Sends data to a receiver as flashes of light.',
     story: 'An Arduino-based system that sends data as light. A light source switches on and off to spell out the bits, and a receiver on the other side turns the flashes back into data. Try the idea yourself in the Creative side section below.',
     art: 'lifi', tech: ['Arduino', 'Light transmitter', 'Light receiver'],
-    features: ['Carries data on visible light', 'Needs a clear line of sight, so the signal stays in the room', { todo: 'Add the speed or distance you reached' }],
-    code: { todo: 'Add the GitHub link' }, demo: { todo: 'Add a demo video' },
+    features: ['Carries data on visible light', 'Needs a clear line of sight, so the signal stays in the room', 'Sends 50 bits a second', 'A checksum catches damaged messages'],
+    code: folder('lifi'), demo: page('lifi'), demoLabel: 'Simulation',
+    wiring: { width: 760, height: 402, alt: 'Sender: LED long leg through 220 ohm to pin 8, short leg to GND. Receiver: phototransistor collector to 5V, emitter to A0 and through 10 kilohm to GND.' },
   },
   {
     id: 'rain-detection', name: 'Rain Detection System', categories: ['Electronics', 'IoT'],
     line: 'A circuit that senses when it starts to rain.',
     resume: 'Sensor circuit that detects rain when drops land on its plate.',
-    story: 'A sensor circuit that detects rain. When drops land on the sensor plate its reading changes, and the system reacts.',
-    art: 'rain', tech: ['Rain sensor', 'Circuit design'],
-    features: ['Detects rain on its own', { todo: 'Add what it does when it rains, such as a buzzer' }],
-    code: { todo: 'Add the GitHub link' }, demo: { todo: 'Add a demo video' },
+    story: 'A sensor circuit that detects rain. When drops land on the sensor plate its reading changes, and the Arduino sounds a buzzer and turns on a light.',
+    art: 'rain', tech: ['Arduino', 'Rain sensor', 'Circuit design'],
+    features: ['Detects rain on its own', 'Beeps three times and turns on a light', 'Powers the plate only while reading, so it corrodes slowly'],
+    code: folder('rain-detection'), demo: page('rain-detection'), demoLabel: 'Simulation',
+    wiring: { width: 760, height: 484, alt: 'Rain module: VCC to pin 7, AO to A0, GND to GND. LED: long leg through 220 ohm to pin 8, short leg to GND. Buzzer: plus to pin 9, minus to GND.' },
   },
   {
     id: 'posting-server', name: 'Social Posting Server', categories: ['Web Development'],
@@ -162,14 +169,16 @@ export const projects: Project[] = [
     story: 'A small server on Cloudflare, connected to my own YouTube and LinkedIn accounts, that posts to them for me.',
     art: 'server', tech: ['Cloudflare Workers', 'APIs'],
     features: ['Connected to YouTube and LinkedIn', 'Runs without a computer of mine switched on'],
-    code: null, demo: null,
+    code: folder('posting-server'), demo: null,
   },
   {
     id: 'attendance', name: 'Biometric Attendance', categories: ['Electronics', 'IoT'],
     line: 'Attendance by fingerprint.',
     resume: 'Marks attendance with a fingerprint instead of a register.',
-    story: 'A fingerprint attendance system built on an Arduino.',
-    art: 'finger', tech: ['Arduino', 'Embedded C'], features: ['Marks attendance with a fingerprint instead of a register'], code: null, demo: null,
+    story: 'A fingerprint attendance system built on an Arduino. The sensor recognises the finger, a clock module gives the time, and the entry is kept in the board\'s own memory.',
+    art: 'finger', tech: ['Arduino', 'Embedded C', 'Fingerprint sensor'], features: ['Marks attendance with a fingerprint instead of a register', 'Marks each person once a day, with date and time', 'Keeps the register through a power cut', 'Gives the register as CSV'],
+    code: folder('attendance'), demo: page('attendance'), demoLabel: 'Simulation',
+    wiring: { width: 760, height: 846, alt: 'R307: VCC to 5V, TX to pin 2, RX to pin 3 through a 1 and 2 kilohm divider, GND to GND. DS3231: VCC to 5V, SDA to A4, SCL to A5, GND to GND. Green LED on pin 5, red LED on pin 6, both through 220 ohm. Buzzer on pin 8.' },
   },
   {
     id: 'fir-windows', name: 'FIR Window Analysis', categories: ['Electronics'],
@@ -177,21 +186,24 @@ export const projects: Project[] = [
     resume: 'Compares Hamming, Hanning, Blackman and Kaiser windows for filter design.',
     story: 'A signal processing project comparing the Hamming, Hanning, Blackman and Kaiser windows for filter design.',
     art: 'windows', tech: ['MATLAB', 'Python'],
-    features: ['How much each window leaks', 'How finely it separates frequencies', 'How far it pushes the side lobes down'], code: null, demo: null,
+    features: ['How much each window leaks', 'How finely it separates frequencies', 'How far it pushes the side lobes down'],
+    code: folder('fir-windows'), demo: page('fir-windows'),
   },
   {
     id: 'defect-tracker', name: 'Factory Defect Tracker', categories: ['Web Development'],
     line: 'Logs defects and shows the statistics.',
     resume: 'Records defects found on factory parts and shows the statistics.',
     story: 'An app for recording defects found on factory parts and viewing the statistics, built around a REST API.',
-    art: 'defects', tech: ['REST API'], features: ['Records each defect', 'Shows the statistics'], code: null, demo: null,
+    art: 'defects', tech: ['Node.js', 'REST API', 'SQLite'], features: ['Records each defect', 'Shows which few causes make most of the trouble', 'Filters by type, part and severity'],
+    code: folder('defect-tracker'), demo: page('defect-tracker'),
   },
   {
     id: 'url-shortener', name: 'URL Shortener and Mini Search', categories: ['Web Development'],
     line: 'Short links and keyword search.',
     resume: 'Redirects short links to the full address and finds pages by keyword.',
     story: 'Two small tools: one redirects short links to the full address, the other finds pages by keyword.',
-    art: 'link', tech: ['Python'], features: ['Redirects short links', 'Finds pages by keyword'], code: null, demo: null,
+    art: 'link', tech: ['Python', 'SQLite'], features: ['Redirects short links and counts the visits', 'Finds pages by keyword, best match first', 'Searches Hindi as well as English'],
+    code: folder('url-shortener'), demo: page('url-shortener'),
   },
 ];
 

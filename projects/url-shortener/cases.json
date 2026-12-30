@@ -1,0 +1,10 @@
+{
+  "good": [["example.com", "https://example.com"], [" https://example.com/a?b=1#c ", "https://example.com/a?b=1#c"], ["http://localhost:8000/x", "http://localhost:8000/x"]],
+  "bad": ["", "javascript:alert(1)", "javascript://example.com/%0aalert(1)", "ftp://example.com", "https://", "https://exa mple.com", "word", "data://text.html"],
+  "pages": [
+    { "url": "https://example.com/filters", "title": "FIR filters", "text": "A filter keeps some frequencies and removes others. The window decides how much leaks." },
+    { "url": "https://example.com/dustbin", "title": "Smart dustbin", "text": "The sensor measures distance and the lid opens. No filter is needed." },
+    { "url": "https://example.com/kaam", "title": "काम की तलाश", "text": "दिहाड़ी का काम पास में ढूँढें। Work near you." }
+  ],
+  "searches": [["filter", [1, 0]], ["FIR filter window", [0, 1]], ["the lid", [1, 0]], ["काम", [2]], ["का", [2]], ["nothing", []], ["", []]]
+}
